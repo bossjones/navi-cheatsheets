@@ -1,0 +1,80 @@
+% czkawka_cli, files
+
+# Find exact duplicate files (content hash) and save a report
+czkawka_cli dup -d <dir> -f <results>
+
+# Find duplicates by file name instead of content
+czkawka_cli dup -d <dir> -s NAME -f <results>
+
+# Preview deleting duplicates, keeping one per group (dry run)
+czkawka_cli dup -d <dir> -D <delete> -Q
+
+# Delete duplicates, sending removed files to Trash
+czkawka_cli dup -d <dir> -D <delete> -y
+
+# Find visually similar images (perceptual hash)
+czkawka_cli image -d <dir> -f <results>
+
+# Find similar images with a custom threshold (0 strict - 40 loose)
+czkawka_cli image -d <dir> -s <diff> -f <results>
+
+# Find similar images, keeping a reference dir untouched
+czkawka_cli image -d <dir> -r <refdir> -f <results>
+
+# Find similar video files
+czkawka_cli video -d <dir> -f <results>
+
+# Find duplicate music by tags
+czkawka_cli music -d <dir> -f <results>
+
+# Find duplicate music by audio fingerprint (content)
+czkawka_cli music -d <dir> -s CONTENT -f <results>
+
+# Find the biggest files (top N)
+czkawka_cli big -d <dir> -n <count> -f <results>
+
+# Find the smallest files instead of the biggest
+czkawka_cli big -d <dir> -n <count> -J -f <results>
+
+# Find empty files
+czkawka_cli empty-files -d <dir> -f <results>
+
+# Find empty folders
+czkawka_cli empty-folders -d <dir> -f <results>
+
+# Find temporary/junk files
+czkawka_cli temp -d <dir> -f <results>
+
+# Find broken files of a given type (PDF, AUDIO, IMAGE, ARCHIVE, VIDEO)
+czkawka_cli broken -d <dir> -c <checked> -f <results>
+
+# Find files whose content does not match their extension
+czkawka_cli ext -d <dir> -f <results>
+
+# Find files with bad names (uppercase ext, emoji, edge spaces, non-ascii)
+czkawka_cli bad-names -d <dir> -u -j -w -n -f <results>
+
+# Find invalid (broken) symlinks
+czkawka_cli symlinks -d <dir> -f <results>
+
+# Remove EXIF tags from images in a directory
+czkawka_cli exif-remover -d <dir> -F -f <results>
+
+# Restrict a scan to specific extensions
+czkawka_cli dup -d <dir> -x <ext> -f <results>
+
+# Exclude a subdirectory from a scan
+czkawka_cli dup -d <dir> -e <exclude> -f <results>
+
+# Non-recursive scan (top level only)
+czkawka_cli dup -d <dir> -R -f <results>
+
+$ dir: fd --type d --max-depth 3 2>/dev/null --- --column 1
+$ refdir: fd --type d --max-depth 3 2>/dev/null --- --column 1
+$ exclude: fd --type d --max-depth 3 2>/dev/null --- --column 1
+$ results: echo -e "results.txt\n~/Downloads/dupes_report.txt\n~/Downloads/similar_images_report.txt" --- --column 1
+$ delete: echo -e "AEO\nAEN\nON\nOO\nAEB\nAES\nOB\nOS\nHARD" --- --column 1
+$ diff: echo -e "0\n2\n5\n10\n20\n40" --- --column 1
+$ count: echo -e "10\n25\n50\n100" --- --column 1
+$ checked: echo -e "PDF\nAUDIO\nIMAGE\nARCHIVE\nVIDEO" --- --column 1
+$ ext: echo -e "jpg\npng\nmp4\nmp3\npdf\nzip" --- --column 1

@@ -122,3 +122,4 @@ finder:
 | macOS | macOS power-user one-liners: Finder defaults, diskutil, networksetup, pmset, screencapture, clipboard | [Docs](https://support.apple.com/guide/terminal/welcome/mac) | [osx.cheat](./osx.cheat) |
 | Network | General network troubleshooting: find IPs, ports, DNS, routes, interfaces, DNS cache flush | [Docs](https://man7.org/linux/man-pages/dir_section_8.html) | [network.cheat](./network.cheat) |
 | cURL | Command-line HTTP client and file transfer tool supporting dozens of protocols | [GitHub](https://github.com/curl/curl) | [curl.cheat](./curl.cheat) |
+| czkawka | Multi-format duplicate & junk file finder — exact dupes, similar images/videos, music, empty/big/broken files | [GitHub](https://github.com/qarmin/czkawka) | [czkawka_cli.cheat](./czkawka_cli.cheat) |

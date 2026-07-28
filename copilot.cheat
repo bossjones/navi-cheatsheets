@@ -1,0 +1,274 @@
+% copilot, cli, ai
+
+# Start an interactive session
+copilot
+
+# Start an interactive session with an initial prompt
+copilot "<prompt>"
+
+# Start interactive mode and auto-execute a prompt right away
+copilot -i "<prompt>"
+
+# Run a prompt once and exit (non-interactive / scripting mode)
+copilot -p "<prompt>"
+
+# Run non-interactively, printing only the agent's response (good for piping)
+copilot -p "<prompt>" -s
+
+# Run non-interactively with every tool auto-approved
+copilot -p "<prompt>" --allow-all-tools
+
+# Run non-interactively with every permission granted (tools, paths, urls)
+copilot -p "<prompt>" --allow-all
+
+# Same as --allow-all
+copilot -p "<prompt>" --yolo
+
+# Pipe a file's content in as context for a prompt
+cat <file> | copilot -p "<prompt>"
+
+# Continue the most recent session
+copilot --continue
+
+# Continue the most recent session non-interactively
+copilot --continue -p "<prompt>"
+
+# Show an interactive picker to resume a past session
+copilot --resume
+
+# Resume a specific session by ID, name, or ID prefix
+copilot --resume=<session>
+
+# Resume with every tool pre-approved
+copilot --allow-all-tools --resume
+
+# Name a new session so it's easy to find later with --resume
+copilot -n "<name>"
+
+# Start a new session pinned to a specific session UUID
+copilot --session-id=<uuid>
+
+# Connect directly to an already-running remote session
+copilot --connect=<session>
+
+# Set the AI model for this session
+copilot --model <model>
+
+# Start in plan mode (Copilot researches/plans before touching anything)
+copilot --plan
+
+# Start in autopilot mode (keeps working autonomously without prompting)
+copilot --autopilot
+
+# Cap how many continuation messages autopilot sends before stopping (default 5)
+copilot --autopilot --max-autopilot-continues <count>
+
+# Set the initial agent mode explicitly
+copilot --mode <agentmode>
+
+# Set how much the model reasons before responding
+copilot --effort <effortlevel>
+
+# Use the long-context window tier for this session
+copilot --context <contexttier>
+
+# Change working directory before doing anything else
+copilot -C <directory>
+
+# Grant file access to an extra directory beyond the cwd
+copilot --add-dir <directory>
+
+# Grant file access to several extra directories
+copilot --add-dir <directory> --add-dir <directory>
+
+# Disable path checks entirely, allowing access to any path
+copilot --allow-all-paths
+
+# Pre-approve a specific tool so it never prompts
+copilot --allow-tool='<tool>'
+
+# Explicitly deny a specific tool
+copilot --deny-tool='<tool>'
+
+# Allow all git subcommands except git push
+copilot --allow-tool='shell(git:*)' --deny-tool='shell(git push)'
+
+# Auto-approve all file writes/edits
+copilot --allow-tool='write'
+
+# Allow one specific tool from a named MCP server, deny the rest of that server
+copilot --deny-tool='<mcpserver>(<toolname>)' --allow-tool='<mcpserver>'
+
+# Restrict the model to only these built-in tools (others aren't even loaded)
+copilot --available-tools='<tool>'
+
+# Explicitly exclude specific built-in tools from being available at all
+copilot --excluded-tools='<tool>'
+
+# Allow network access to a specific domain without prompting
+copilot --allow-url=<domain>
+
+# Deny network access to a domain (takes precedence over --allow-url)
+copilot --deny-url=<domain>
+
+# Allow every URL without confirmation
+copilot --allow-all-urls
+
+# Turn off all built-in MCP servers for this session
+copilot --disable-builtin-mcps
+
+# Turn off one specific configured MCP server
+copilot --disable-mcp-server <mcpserver>
+
+# Load extra MCP servers from a JSON string or @file for this session only
+copilot --additional-mcp-config '<json>'
+
+# Include init instructions from every MCP server, not just allowlisted ones
+copilot --allow-all-mcp-server-instructions
+
+# Enable every GitHub MCP tool instead of the default CLI subset
+copilot --enable-all-github-mcp-tools
+
+# Enable one extra GitHub MCP tool beyond the default subset ("*" = all tools)
+copilot --add-github-mcp-tool <toolname>
+
+# Enable one extra GitHub MCP toolset beyond the default subset ("all" = every toolset)
+copilot --add-github-mcp-toolset <toolset>
+
+# Delegate this session to a specific custom agent
+copilot --agent <agentname>
+
+# Attach an image or document file to the initial prompt (non-interactive only)
+copilot -p "<prompt>" --attachment <file>
+
+# Redact an environment variable's value from shell/MCP output and logs
+copilot --secret-env-vars=<envvar>
+
+# Get machine-parseable output for scripting/piping
+copilot -p "<prompt>" --output-format <outputformat>
+
+# Export the finished session transcript to a markdown file
+copilot -p "<prompt>" --share
+
+# Publish the finished session transcript as a secret GitHub gist
+copilot -p "<prompt>" --share-gist
+
+# Set a hard AI-credit spending cap for this session
+copilot --max-ai-credits <credits>
+
+# Write debug logs to a specific directory
+copilot --log-dir <directory>
+
+# Set log verbosity
+copilot --log-level <loglevel>
+
+# Turn off the ask_user tool so the agent never pauses for input
+copilot --no-ask-user
+
+# Prevent automatic access to the system temp directory
+copilot --disallow-temp-dir
+
+# Enable Copilot Memory in print/prompt mode (off by default)
+copilot --enable-memory
+
+# Request reasoning summaries for OpenAI models
+copilot --enable-reasoning-summaries
+
+# Disable auto-downloading CLI updates for this run
+copilot --no-auto-update
+
+# Disable all color output (handy for CI logs)
+copilot --no-color
+
+# Skip loading custom instructions from AGENTS.md and related files
+copilot --no-custom-instructions
+
+# Enable/disable streaming output explicitly
+copilot --stream <streammode>
+
+# Disable rich diff rendering (syntax highlighting via git's diff tool)
+copilot --plain-diff
+
+# Enable experimental features
+copilot --experimental
+
+# Enable screen-reader-friendly output
+copilot --screen-reader
+
+# Force-show the startup banner
+copilot --banner
+
+# Enable/disable BASH_ENV support for bash shells
+copilot --bash-env=<onoff>
+
+# Enable/disable mouse support in alt-screen mode
+copilot --mouse=<onoff>
+
+# Point extension subprocesses at a local copilot-sdk build instead of the bundled one
+copilot --extension-sdk-path <directory>
+
+# Start as an Agent Client Protocol server (for editor/IDE integration)
+copilot --acp
+
+# Enable remote control of this session from GitHub web/mobile
+copilot --remote
+
+# Export this session (read-only) to GitHub web/mobile without enabling control
+copilot --remote-export
+
+# Disable remote control for this session
+copilot --no-remote
+
+# Disable exporting this session to GitHub web/mobile (also disables remote control)
+copilot --no-remote-export
+
+# Initialize Copilot instructions for the current repository
+copilot init
+
+# Print the installed CLI version
+copilot -v
+
+# Show a specific help topic
+copilot help <topic>
+
+# Show help for any subcommand
+copilot <subcommand> --help
+
+# Generate a shell completion script
+copilot completion <shell>
+
+# Authenticate with GitHub Copilot
+copilot login
+
+# Configure Model Context Protocol (MCP) servers
+copilot mcp
+
+# Manage plugins
+copilot plugin
+
+# Inspect configured plugins across every kind
+copilot plugins
+
+# Manage skills
+copilot skill
+
+# Update the CLI to the latest version
+copilot update
+
+$ prompt: echo "" --- --column 1
+# Confirmed identifiers follow GitHub's documented pattern (lowercase, hyphenated,
+# decimals kept: gpt-5.3-codex, claude-sonnet-4.6, claude-haiku-4.5 are doc-confirmed).
+# Newer releases (Opus 5, Sonnet 5, the GPT-5.6 trio, Gemini 3.x, Fable 5, Kimi, MAI,
+# Raptor) are inferred from that pattern -- verify with `copilot help` before scripting.
+$ model: echo -e "auto\nclaude-sonnet-5\nclaude-sonnet-4.6\nclaude-sonnet-4.5\nclaude-haiku-4.5\nclaude-opus-5\nclaude-opus-4.8\nclaude-opus-4.7\nclaude-opus-4.6\nclaude-opus-4.5\nclaude-fable-5\ngpt-5.6-sol\ngpt-5.6-terra\ngpt-5.6-luna\ngpt-5.5\ngpt-5.4\ngpt-5.4-mini\ngpt-5.4-nano\ngpt-5.3-codex\ngpt-5-mini\ngemini-3.6-flash\ngemini-3.5-flash\ngemini-3.1-pro\ngemini-3-flash\ngemini-2.5-pro\nmai-code-1-flash\nkimi-k2.7-code\nraptor-mini" --- --column 1
+$ agentmode: echo -e "interactive\nplan\nautopilot" --- --column 1
+$ effortlevel: echo -e "none\nminimal\nlow\nmedium\nhigh\nxhigh\nmax" --- --column 1
+$ contexttier: echo -e "default\nlong_context" --- --column 1
+$ tool: echo -e "shell\nwrite\nread\nurl\nmemory" --- --column 1
+$ outputformat: echo -e "text\njson" --- --column 1
+$ loglevel: echo -e "none\nerror\nwarning\ninfo\ndebug\nall\ndefault" --- --column 1
+$ streammode: echo -e "on\noff" --- --column 1
+$ onoff: echo -e "on\noff" --- --column 1
+$ topic: echo -e "billing\ncommands\nconfig\nenvironment\nlimits\nlogging\nmonitoring\npermissions\nproviders" --- --column 1
+$ subcommand: echo -e "completion\nhelp\ninit\nlogin\nmcp\nplugin\nplugins\nskill\nupdate\nversion" --- --column 1
+$ shell: echo -e "bash\nzsh\nfish\npowershell" --- --column 1

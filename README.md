@@ -2,38 +2,74 @@
 
 [Navi](https://github.com/denisidoro/navi) cheat sheets by bossjones.
 
-## Quick Start
+## Getting started with navi
 
-Install [navi](https://github.com/denisidoro/navi#installation), then add this repo in one command:
+[navi](https://github.com/denisidoro/navi) is an interactive cheatsheet tool: you
+browse commands in a fuzzy finder, fill in the placeholders it prompts you for, and
+it runs the result. This repo is a collection of `.cheat` files you can plug into it.
+
+### 1. Install navi
+
+```sh
+brew install navi
+```
+
+Or, with Cargo:
+
+```sh
+cargo install --locked navi
+```
+
+Other platforms (pacman, nix, Chocolatey, prebuilt binaries) are covered in navi's
+[installation guide](https://github.com/denisidoro/navi/blob/master/docs/installation/README.md).
+Confirm it landed:
+
+```sh
+navi --version
+```
+
+### 2. Add this repo
 
 ```sh
 navi repo add bossjones/navi-cheatsheets
 ```
 
-Launch navi and start searching:
+navi clones it into `<cheats-path>/bossjones__navi-cheatsheets`. To see where that is:
+
+```sh
+navi info default-cheats-path
+```
+
+Then launch navi and start typing to filter:
 
 ```sh
 navi
 ```
 
-To preview all snippets from this repo without modifying your global install:
+### 3. Configure navi
+
+navi reads `~/.config/navi/config.yaml`, overridable with `$NAVI_CONFIG`. Print the
+path it will actually use:
 
 ```sh
-navi --path /path/to/navi-cheatsheets
+navi info default-config-path
 ```
 
-## Configuration
+Cheatsheet directories come from `$NAVI_PATH`, or the `cheats.paths` list in that
+config file, or navi's default — checked in that order. navi can emit a starter
+config for you:
 
-Navi reads `~/.config/navi/config.yaml` (override with `$NAVI_CONFIG`).  
-Cheatsheet directories are taken from `$NAVI_PATH` or the `cheats.paths` list in the config file.
+```sh
+navi info config-example > "$(navi info default-config-path)"
+```
 
-Suggested config block:
+A reasonable starting point:
 
 ```yaml
 cheats:
   paths:
-    - ~/.local/share/navi/cheats          # default community cheats (navi repo add …)
-    - ~/dev/bossjones/navi-cheatsheets    # this repo, if cloned locally
+    - ~/.local/share/navi/cheats          # where `navi repo add` clones repos
+    - ~/dev/bossjones/navi-cheatsheets    # this repo, if you cloned it yourself
 
 style:
   tag:
@@ -47,7 +83,50 @@ finder:
   overrides: "--height 60% --layout=reverse --border"
 ```
 
-> **Tip:** Run `navi info cheats-path` to print the directories navi is currently searching.
+> **Note:** navi's config schema is marked experimental upstream and may change
+> between releases. `navi info config-example` always reflects your installed version.
+
+### Or: bootstrap it in one command
+
+[`scripts/navi_setup.py`](./scripts/navi_setup.py) does steps 2 and 3 for you — it
+writes the config file and registers this repo. It's a
+[PEP 723](https://peps.python.org/pep-0723/) script, so [uv](https://github.com/astral-sh/uv)
+fetches its dependencies on the fly and there's nothing to install first:
+
+```sh
+uv run scripts/navi_setup.py
+```
+
+To also index a local clone of this repo:
+
+```sh
+uv run scripts/navi_setup.py --cheats-path ~/dev/bossjones/navi-cheatsheets
+```
+
+The script never installs navi itself — if navi isn't on your `PATH` it tells you and
+stops. An existing `config.yaml` is copied to `config.yaml.bak.<timestamp>` before
+being replaced, so re-running is safe. Pass `--force` to skip the confirmation prompt
+(useful in scripts and CI).
+
+Its tests run the same way:
+
+```sh
+uv run --with pytest --with pyyaml pytest scripts/test_navi_setup.py
+```
+
+### Working on the cheats locally
+
+Preview this repo's snippets without touching your global install:
+
+```sh
+navi --path .
+```
+
+Filter to a single tool — the first token of a cheat's `%` header:
+
+```sh
+navi --path . --tag-rules copilot
+```
 
 ## Tools
 

@@ -69,6 +69,45 @@ copilot --mode <agentmode>
 # Set how much the model reasons before responding
 copilot --effort <effortlevel>
 
+# Full-auto GPT-5.6 Sol session at xhigh reasoning
+copilot --model gpt-5.6-sol --allow-all-tools --effort=xhigh
+
+# Full-auto Claude Fable 5 session at xhigh reasoning
+copilot --model claude-fable-5 --allow-all-tools --effort=xhigh
+
+# Full-auto GPT-5.5 session at xhigh reasoning
+copilot --model gpt-5.5 --allow-all-tools --effort=xhigh
+
+# Full-auto GPT-5.6 Terra session at xhigh reasoning
+copilot --model gpt-5.6-terra --allow-all-tools --effort=xhigh
+
+# Full-auto Claude Opus 4.8 session at xhigh reasoning
+copilot --model claude-opus-4.8 --allow-all-tools --effort=xhigh
+
+# Full-auto GPT-5.4 session at xhigh reasoning
+copilot --model gpt-5.4 --allow-all-tools --effort=xhigh
+
+# Full-auto Gemini 3.1 Pro session at high reasoning
+copilot --model gemini-3.1-pro --allow-all-tools --effort=high
+
+# Full-auto Claude Opus 4.7 session at xhigh reasoning
+copilot --model claude-opus-4.7 --allow-all-tools --effort=xhigh
+
+# Full-auto Grok 4.5 session at the model's default reasoning
+copilot --model grok-4.5 --allow-all-tools
+
+# Full-auto Claude Sonnet 5 session at xhigh reasoning
+copilot --model claude-sonnet-5 --allow-all-tools --effort=xhigh
+
+# Full-auto Gemini 3.5 Flash session at high reasoning
+copilot --model gemini-3.5-flash --allow-all-tools --effort=high
+
+# Full-auto Claude Opus 4.6 session at high reasoning
+copilot --model claude-opus-4.6 --allow-all-tools --effort=high
+
+# Full-auto GPT-5.6 Luna session at xhigh reasoning
+copilot --model gpt-5.6-luna --allow-all-tools --effort=xhigh
+
 # Use the long-context window tier for this session
 copilot --context <contexttier>
 
@@ -256,11 +295,14 @@ copilot skill
 copilot update
 
 $ prompt: echo "" --- --column 1
+# The `--model X --allow-all-tools` presets above auto-approve every tool call with
+# no confirmation prompt -- only launch them inside a repo you trust.
 # Confirmed identifiers follow GitHub's documented pattern (lowercase, hyphenated,
 # decimals kept: gpt-5.3-codex, claude-sonnet-4.6, claude-haiku-4.5 are doc-confirmed).
-# Newer releases (Opus 5, Sonnet 5, the GPT-5.6 trio, Gemini 3.x, Fable 5, Kimi, MAI,
-# Raptor) are inferred from that pattern -- verify with `copilot help` before scripting.
-$ model: echo -e "auto\nclaude-sonnet-5\nclaude-sonnet-4.6\nclaude-sonnet-4.5\nclaude-haiku-4.5\nclaude-opus-5\nclaude-opus-4.8\nclaude-opus-4.7\nclaude-opus-4.6\nclaude-opus-4.5\nclaude-fable-5\ngpt-5.6-sol\ngpt-5.6-terra\ngpt-5.6-luna\ngpt-5.5\ngpt-5.4\ngpt-5.4-mini\ngpt-5.4-nano\ngpt-5.3-codex\ngpt-5-mini\ngemini-3.6-flash\ngemini-3.5-flash\ngemini-3.1-pro\ngemini-3-flash\ngemini-2.5-pro\nmai-code-1-flash\nkimi-k2.7-code\nraptor-mini" --- --column 1
+# Newer releases (Opus 5, Sonnet 5, the GPT-5.6 trio, Gemini 3.x, Fable 5, Grok, Kimi,
+# MAI, Raptor) are inferred from that pattern -- verify with `copilot help` before
+# scripting; the CLI exposes no subcommand that lists available models.
+$ model: echo -e "auto\nclaude-sonnet-5\nclaude-sonnet-4.6\nclaude-sonnet-4.5\nclaude-haiku-4.5\nclaude-opus-5\nclaude-opus-4.8\nclaude-opus-4.7\nclaude-opus-4.6\nclaude-opus-4.5\nclaude-fable-5\ngpt-5.6-sol\ngpt-5.6-terra\ngpt-5.6-luna\ngpt-5.5\ngpt-5.4\ngpt-5.4-mini\ngpt-5.4-nano\ngpt-5.3-codex\ngpt-5-mini\ngemini-3.6-flash\ngemini-3.5-flash\ngemini-3.1-pro\ngemini-3-flash\ngemini-2.5-pro\ngrok-4.5\nmai-code-1-flash\nkimi-k2.7-code\nraptor-mini" --- --column 1
 $ agentmode: echo -e "interactive\nplan\nautopilot" --- --column 1
 $ effortlevel: echo -e "none\nminimal\nlow\nmedium\nhigh\nxhigh\nmax" --- --column 1
 $ contexttier: echo -e "default\nlong_context" --- --column 1
